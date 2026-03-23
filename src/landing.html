@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ThreeBoys</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			body {
+				font-family: "DM Sans", sans-serif;
+			}
+			.display {
+				font-family: "Playfair Display", serif;
+			}
+			.skeleton {
+				background: linear-gradient(
+					90deg,
+					#f0f0f0 25%,
+					#e0e0e0 50%,
+					#f0f0f0 75%
+				);
+				background-size: 200% 100%;
+				animation: shimmer 1.5s infinite;
+			}
+			@keyframes shimmer {
+				0% {
+					background-position: 200% 0;
+				}
+				100% {
+					background-position: -200% 0;
+				}
+			}
+		</style>
+	</head>
+	<body class="bg-white text-gray-900">
+		<!-- Navbar -->
+		<nav
+			class="flex items-center justify-between px-10 py-4 border-b border-gray-100 sticky top-0 bg-white z-50"
+		>
+			<div class="display text-2xl font-bold text-[#0B6E57]">ThreeBoys</div>
+
+			<div class="hidden md:flex gap-6">
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Women</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Men</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Kids</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Brands</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Shoes</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-gray-700 hover:text-[#0B6E57] transition"
+					>Trending</a
+				>
+				<a
+					href="#"
+					class="text-sm font-medium text-red-600 hover:text-red-700 transition"
+					>Sale</a
+				>
+			</div>
+
+			<div class="flex gap-3">
+				<button
+					onclick="window.location.href = 'register.html'"
+					class="border border-gray-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition"
+				>
+					Sign Up
+				</button>
+				<!-- ✅ FIX: pakai onclick bukan src -->
+				<button
+					onclick="window.location.href = 'index.html'"
+					class="bg-[#0B6E57] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#085847] transition"
+				>
+					Log In
+				</button>
+			</div>
+		</nav>
+
+		<!-- Hero Section -->
+		<section class="grid grid-cols-2 h-[420px]">
+			<!-- Women -->
+			<div class="relative overflow-hidden">
+				<!-- ✅ FIX: pakai images.unsplash.com bukan source.unsplash.com -->
+				<img
+					src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80"
+					class="w-full h-full object-cover"
+					alt="Women Fashion"
+				/>
+				<div
+					class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-4"
+				>
+					<h2 class="display text-4xl font-bold text-white">Women</h2>
+					<button
+						class="bg-white text-gray-900 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition"
+					>
+						Shop Now
+					</button>
+				</div>
+			</div>
+
+			<!-- Men -->
+			<div class="relative overflow-hidden">
+				<img
+					src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800&q=80"
+					class="w-full h-full object-cover"
+					alt="Men Fashion"
+				/>
+				<div
+					class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-4"
+				>
+					<h2 class="display text-4xl font-bold text-white">Men</h2>
+					<button
+						class="bg-white text-gray-900 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition"
+					>
+						Shop Now
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Tagline -->
+		<section class="text-center py-20 px-6 bg-gray-50">
+			<h1 class="display text-4xl font-bold mb-4">
+				If It's Here, <span class="text-gray-400">Maybe It's Worth It.</span>
+			</h1>
+			<p class="text-gray-500 text-sm mb-6">
+				Sustainable fashion. Pre-loved pieces. Real style.
+			</p>
+			<button
+				class="bg-[#0B6E57] text-white px-8 py-3 rounded-lg text-sm font-medium hover:bg-[#085847] transition"
+			>
+				Shop Now
+			</button>
+		</section>
+
+		<!-- ✅ Featured Products dari Fakestoreapi -->
+		<section class="px-10 py-14">
+			<div class="flex items-center justify-between mb-8">
+				<h2 class="display text-2xl font-bold">Featured Products</h2>
+
+				<!-- Tab Filter Kategori -->
+				<div class="flex gap-2" id="tab-group">
+					<button
+						onclick="loadProducts('all', this)"
+						class="tab-btn px-5 py-2 rounded-full border border-gray-200 text-sm font-medium bg-[#0B6E57] text-white border-[#0B6E57] transition"
+					>
+						All
+					</button>
+					<button
+						onclick="loadProducts('men\'s clothing', this)"
+						class="tab-btn px-5 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-700 hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+					>
+						Men
+					</button>
+					<button
+						onclick="loadProducts('women\'s clothing', this)"
+						class="tab-btn px-5 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-700 hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+					>
+						Women
+					</button>
+					<button
+						onclick="loadProducts('jewelery', this)"
+						class="tab-btn px-5 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-700 hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+					>
+						Jewelry
+					</button>
+				</div>
+			</div>
+
+			<!-- Skeleton Loading -->
+			<div id="loading-grid" class="grid grid-cols-2 md:grid-cols-4 gap-5">
+				<div class="skeleton h-72 rounded-xl"></div>
+				<div class="skeleton h-72 rounded-xl"></div>
+				<div class="skeleton h-72 rounded-xl"></div>
+				<div class="skeleton h-72 rounded-xl"></div>
+			</div>
+
+			<!-- Product Grid (diisi JS) -->
+			<div
+				id="product-grid"
+				class="hidden grid grid-cols-2 md:grid-cols-4 gap-5"
+			></div>
+
+			<!-- Error Message -->
+			<div
+				id="error-msg"
+				class="hidden text-center py-16 text-gray-400 text-sm"
+			>
+				⚠️ Gagal memuat produk. Coba refresh halaman.
+			</div>
+		</section>
+
+		<!-- Shop By Style -->
+		<section class="px-10 pb-14">
+			<h2 class="display text-2xl font-bold mb-6">Shop by Style</h2>
+			<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+				<div
+					class="bg-rose-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">💐</div>
+					<p class="font-medium text-sm">Romance Ready</p>
+				</div>
+				<div
+					class="bg-blue-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">🏔️</div>
+					<p class="font-medium text-sm">Hit The Slopes</p>
+				</div>
+				<div
+					class="bg-amber-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">🧣</div>
+					<p class="font-medium text-sm">Warm Layers</p>
+				</div>
+				<div
+					class="bg-stone-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">🤍</div>
+					<p class="font-medium text-sm">Cozy In Cream</p>
+				</div>
+				<div
+					class="bg-green-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">🏃</div>
+					<p class="font-medium text-sm">Softer Sportswear</p>
+				</div>
+				<div
+					class="bg-purple-50 rounded-2xl p-5 text-center cursor-pointer hover:-translate-y-1 transition"
+				>
+					<div class="text-3xl mb-2">👜</div>
+					<p class="font-medium text-sm">Bold Bags</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Shop By Price -->
+		<section class="px-10 pb-16">
+			<h2 class="display text-2xl font-bold mb-6">Shop by Price</h2>
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+				<button
+					class="border border-gray-200 rounded-xl py-4 text-sm font-medium hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+				>
+					Under Rp 50k
+				</button>
+				<button
+					class="border border-gray-200 rounded-xl py-4 text-sm font-medium hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+				>
+					Under Rp 100k
+				</button>
+				<button
+					class="border border-gray-200 rounded-xl py-4 text-sm font-medium hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+				>
+					Under Rp 200k
+				</button>
+				<button
+					class="border border-gray-200 rounded-xl py-4 text-sm font-medium hover:bg-[#0B6E57] hover:text-white hover:border-[#0B6E57] transition"
+				>
+					Under Rp 300k
+				</button>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="border-t border-gray-100 bg-gray-50 px-10 py-12">
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm text-gray-500">
+				<div>
+					<div class="display text-xl font-bold text-[#0B6E57] mb-3">
+						ThreeBoys
+					</div>
+					<p class="leading-relaxed">
+						Where style meets value. Pre-loved fashion for everyone.
+					</p>
+				</div>
+				<div>
+					<h4 class="font-semibold text-gray-900 mb-3">ThreeBoys</h4>
+					<div class="flex flex-col gap-2">
+						<a href="#" class="hover:text-[#0B6E57] transition">Our Story</a>
+						<a href="#" class="hover:text-[#0B6E57] transition"
+							>Our Standards</a
+						>
+						<a href="#" class="hover:text-[#0B6E57] transition">Work With Us</a>
+					</div>
+				</div>
+				<div>
+					<h4 class="font-semibold text-gray-900 mb-3">Shop</h4>
+					<div class="flex flex-col gap-2">
+						<a href="#" class="hover:text-[#0B6E57] transition">New Arrivals</a>
+						<a href="#" class="hover:text-[#0B6E57] transition">Best Sellers</a>
+						<a href="#" class="hover:text-[#0B6E57] transition">Sale</a>
+					</div>
+				</div>
+				<div>
+					<h4 class="font-semibold text-gray-900 mb-3">Support</h4>
+					<div class="flex flex-col gap-2">
+						<a href="#" class="hover:text-[#0B6E57] transition">FAQ</a>
+						<a href="#" class="hover:text-[#0B6E57] transition">Shipping</a>
+						<a href="#" class="hover:text-[#0B6E57] transition">Contact</a>
+					</div>
+				</div>
+			</div>
+			<div
+				class="text-center text-xs text-gray-400 mt-10 pt-6 border-t border-gray-200"
+			>
+				© 2026 ThreeBoys. All rights reserved.
+			</div>
+		</footer>
+
+		<!-- ✅ JavaScript: Integrasi Fakestoreapi -->
+		<script>
+			function renderStars(rate) {
+				const full = Math.floor(rate);
+				let stars = "";
+				for (let i = 0; i < 5; i++) {
+					stars += i < full ? "★" : "☆";
+				}
+				return stars;
+			}
+
+			async function loadProducts(category, tabEl) {
+				// Update tab aktif
+				document.querySelectorAll(".tab-btn").forEach((btn) => {
+					btn.classList.remove(
+						"bg-[#0B6E57]",
+						"text-white",
+						"border-[#0B6E57]",
+					);
+					btn.classList.add("text-gray-700", "border-gray-200");
+				});
+				if (tabEl) {
+					tabEl.classList.add("bg-[#0B6E57]", "text-white", "border-[#0B6E57]");
+					tabEl.classList.remove("text-gray-700", "border-gray-200");
+				}
+
+				const grid = document.getElementById("product-grid");
+				const loadingGrid = document.getElementById("loading-grid");
+				const errorMsg = document.getElementById("error-msg");
+
+				grid.classList.add("hidden");
+				loadingGrid.classList.remove("hidden");
+				errorMsg.classList.add("hidden");
+
+				try {
+					// ✅ Tentukan URL berdasarkan kategori
+					const url =
+						category === "all"
+							? "https://fakestoreapi.com/products?limit=8"
+							: `https://fakestoreapi.com/products/category/${encodeURIComponent(category)}`;
+
+					// ✅ Fetch data dari API
+					const res = await fetch(url);
+					if (!res.ok) throw new Error("Gagal fetch");
+
+					// ✅ Ubah response ke JSON
+					const products = await res.json();
+
+					// ✅ Render produk ke dalam grid
+					grid.innerHTML = products
+						.map(
+							(product) => `
+          <div class="bg-white border border-gray-100 rounded-2xl p-4 hover:-translate-y-1 hover:shadow-lg transition duration-300">
+            <img
+              src="${product.image}"
+              alt="${product.title}"
+              class="w-full h-48 object-contain bg-gray-50 rounded-xl p-3"
+              onerror="this.src='https://placehold.co/200x200?text=No+Image'"
+            />
+            <div class="mt-3">
+              <span class="text-xs font-semibold bg-emerald-50 text-[#0B6E57] px-2 py-1 rounded-full">
+                ${product.category}
+              </span>
+              <p class="text-sm font-medium mt-2 leading-snug line-clamp-2 text-gray-800">
+                ${product.title}
+              </p>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="text-amber-400 text-xs">${renderStars(product.rating.rate)}</span>
+                <span class="text-xs text-gray-400">(${product.rating.count})</span>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <span class="font-semibold text-[#0B6E57]">$${product.price}</span>
+                <button class="bg-[#0B6E57] text-white text-xs px-3 py-1.5 rounded-lg hover:bg-[#085847] transition">
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        `,
+						)
+						.join("");
+
+					loadingGrid.classList.add("hidden");
+					grid.classList.remove("hidden");
+				} catch (err) {
+					console.error("Error:", err);
+					loadingGrid.classList.add("hidden");
+					errorMsg.classList.remove("hidden");
+				}
+			}
+
+			// ✅ Load produk saat halaman pertama dibuka
+			loadProducts("all", null);
+		</script>
+	</body>
+</html>
